@@ -31,7 +31,7 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 #avatar img{display:block;width:100%;transform-origin:50% 100%}
 #avatar.wiggle img{animation:wiggle .45s}
 @keyframes wiggle{25%{transform:rotate(-5deg) scale(1.03)}60%{transform:rotate(4deg)}}
-#bubble{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-2deg);width:max-content;max-width:100%;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:4px 16px;font:700 23px var(--hand)}
+#bubble{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(-2deg);width:max-content;white-space:nowrap;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:4px 16px;font:700 23px var(--hand)}
 .card{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 rgba(38,35,48,.18)}
 .job{padding:14px 18px;margin-bottom:14px}
 .job small{color:var(--mute);font-weight:700}
@@ -121,15 +121,15 @@ load('data/projects.json',function(list){
   });
 });
 
-/* tap the avatar: new line each time, fifth tap opens the hidden art */
-var lines=['hi!','nice to meet you','what\'s up?','keep going...'],taps=0;
+/* tap the avatar: new line each time, the last line opens the hidden art */
+var lines=["hi", "what's up?", "currently? in seattle", "learn more about me below", "got any book recs?", "that tickles", "okay you can stop now", "there's nothing else", "personal space please", "fine, here."],taps=0;
 var avatar=document.getElementById('avatar'),bubble=document.getElementById('bubble'),secret=document.getElementById('secret');
 avatar.addEventListener('click',function(){
   taps++;
   avatar.classList.remove('wiggle');void avatar.offsetWidth;avatar.classList.add('wiggle');
-  if(taps<=lines.length){bubble.textContent=lines[taps-1];return}
+  if(taps<lines.length){bubble.textContent=lines[taps-1];return}
   if(!secret.hidden){bubble.textContent='scroll down!';secret.scrollIntoView();return}
-  bubble.textContent='ok, you found it';secret.hidden=false;openBook();
+  bubble.textContent=lines[lines.length-1];secret.hidden=false;openBook();
 });
 
 var book=document.getElementById('book'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),pages=[],at=0,ready=false;
