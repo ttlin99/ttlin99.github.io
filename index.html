@@ -46,12 +46,24 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 .proj small{color:var(--blue);font-weight:700}
 .proj p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 a.proj:hover,a.proj:focus-visible{transform:rotate(-1deg) translateY(-3px)}
-.art{margin:0;padding:8px}
-.art img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#222;border-radius:8px}
-.art figcaption{font:700 20px var(--hand);text-align:center}
+#secret{padding-top:40px}
+#book{position:relative;width:min(100%,380px);aspect-ratio:3/4;margin:0 auto;perspective:1400px;touch-action:pan-y;transform-origin:50% 100%}
+#book.drop{animation:drop .8s ease-in both}
+@keyframes drop{0%{transform:translateY(-90vh) rotate(-14deg)}65%{transform:translateY(0) rotate(3deg)}80%{transform:translateY(-22px) rotate(-1.5deg)}100%{transform:none}}
+.page{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:22px 18px 22px 40px;background:var(--card);border:2px solid var(--ink);border-radius:6px 16px 16px 6px;box-shadow:4px 4px 0 rgba(38,35,48,.18);transform-origin:left center;backface-visibility:hidden;transition:transform .6s ease,opacity .2s ease .35s,visibility 0s linear 0s}
+.page::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:16px;background:radial-gradient(circle,var(--ink) 4px,transparent 5px) center top/16px 30px repeat-y}
+.page.turned{transform:rotateY(-110deg);opacity:0;visibility:hidden;transition:transform .6s ease,opacity .2s ease .35s,visibility 0s linear .6s}
+.page.cover{background:#8a5a3b;color:#fff3d6;font:700 46px/1.1 var(--hand);text-align:center}
+.page h2{margin:0;text-align:center}
+.page img{max-width:100%;min-height:0;max-height:calc(100% - 46px);border:6px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:rotate(-1.2deg)}
+.page figcaption{font:700 22px/1.1 var(--hand);text-align:center}
+.turn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
+.turn .btn{font:700 20px 'DM Sans',sans-serif;cursor:pointer;min-width:64px}
+.turn .btn:disabled{opacity:.35;cursor:default}
+#count{min-width:56px;text-align:center;color:var(--mute)}
 @media (max-width:600px){.hero>.me{flex:0 0 220px}}
 footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -69,9 +81,9 @@ footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
     </div>
   </header>
 
-  <section id="secret" hidden>
-    <h2><span>You found the old sketchbook</span></h2>
-    <div class="grid" id="art"></div>
+  <section id="secret" hidden aria-label="Old sketchbook">
+    <div id="book" tabindex="0"></div>
+    <div class="turn"><button class="btn" id="prev" type="button" aria-label="Previous page">&larr;</button><span id="count" role="status"></span><button class="btn" id="next" type="button" aria-label="Next page">&rarr;</button></div>
   </section>
 
   <section id="work">
@@ -113,16 +125,42 @@ avatar.addEventListener('click',function(){
   taps++;
   avatar.classList.remove('wiggle');void avatar.offsetWidth;avatar.classList.add('wiggle');
   if(taps<=lines.length){bubble.textContent=lines[taps-1];return}
-  if(!secret.hidden){bubble.textContent='scroll down!';return}
-  bubble.textContent='ok, you found it';secret.hidden=false;
-  load('data/art.json',function(list){
-    list.forEach(function(a){
-      var f=el('figure','card art');f.append(pic(a.img,a.title),el('figcaption','',a.title));
-      document.getElementById('art').append(f);
-    });
-    secret.scrollIntoView();
-  });
+  if(!secret.hidden){bubble.textContent='scroll down!';secret.scrollIntoView();return}
+  bubble.textContent='ok, you found it';secret.hidden=false;openBook();
 });
+
+var book=document.getElementById('book'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),pages=[],at=0;
+function show(n){
+  at=Math.max(0,Math.min(n,pages.length-1));
+  pages.forEach(function(p,i){p.classList.toggle('turned',i<at);p.setAttribute('aria-hidden',i!==at)});
+  prev.disabled=at<=1;next.disabled=at===pages.length-1;
+  count.textContent=at>1?(at-1)+' / '+(pages.length-2):'';
+}
+function openBook(){
+  load('data/art.json',function(list){
+    var cover=el('div','page cover','old sketchbook'),title=el('div','page'),h=el('h2');
+    h.append(el('span','','You found the old sketchbook'));title.append(h);
+    pages=[cover,title];
+    list.forEach(function(a){
+      var f=el('figure','page');f.append(pic(a.img,a.title),el('figcaption','',a.title));
+      f.querySelector('img').loading='eager';pages.push(f);
+    });
+    pages.forEach(function(p,i){p.style.zIndex=pages.length-i;book.append(p)});
+    show(0);prev.disabled=next.disabled=true;
+    book.classList.add('drop');secret.scrollIntoView({block:'start'});
+    setTimeout(function(){show(1)},1300);
+  });
+}
+prev.addEventListener('click',function(){show(at-1)});
+next.addEventListener('click',function(){show(at+1)});
+book.addEventListener('keydown',function(e){if(at<1)return;if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(Math.max(1,at-1))});
+var startX=null;
+book.addEventListener('pointerdown',function(e){startX=e.clientX});
+book.addEventListener('pointerup',function(e){
+  if(startX===null||at<1)return;var d=e.clientX-startX;startX=null;
+  if(d<-40)show(at+1);if(d>40)show(Math.max(1,at-1));
+});
+book.addEventListener('dragstart',function(e){e.preventDefault()});
 </script>
 </body>
 </html>
