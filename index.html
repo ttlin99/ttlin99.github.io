@@ -133,9 +133,9 @@ avatar.addEventListener('click',function(){
 
 var book=document.getElementById('book'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),pages=[],at=0,ready=false;
 function show(n){
-  at=Math.max(0,Math.min(n,pages.length-1));
+  at=n<pages.length?Math.max(0,n):0; /* past the last page closes the book */
   pages.forEach(function(p,i){p.classList.toggle('turned',i<at);p.setAttribute('aria-hidden',i!==at)});
-  prev.disabled=at===0;next.disabled=at===pages.length-1;
+  prev.disabled=at===0;next.disabled=false;
   count.textContent=at?at+' / '+(pages.length-1):'';
 }
 function openBook(){
