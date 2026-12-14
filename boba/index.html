@@ -79,7 +79,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
        <li>Assam black milk tea</li>
        <li>Ice</li>
        <li>Tiger-striped brown sugar pearls</li>
-       <li>Optional: <b>grass jelly</b> and/or <b>pudding</b></li>
+       <li>Optional: <b>grass jelly</b>, <b>coconut jelly</b>, <b>pudding</b></li>
       </ol>
      </div>
     </div>
@@ -146,14 +146,14 @@ var OPTS=[
  {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
  {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls'],d:'Regular'},
  {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'},
- {k:'top',t:'Extra topping',v:['None','Grass jelly','Pudding','Both'],d:'None'}
+ {k:'top',t:'Extra toppings (pick any)',v:['Grass jelly','Coconut jelly','Pudding'],multi:true}
 ];
 var $=function(id){return document.getElementById(id)};
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
-function newDrink(){var d={};OPTS.forEach(function(o){d[o.k]=o.d});return d}
+function newDrink(){var d={};OPTS.forEach(function(o){d[o.k]=o.multi?[]:o.d});return d}
 var drinks=[newDrink()];
 
-function describe(d){var p=[];OPTS.forEach(function(o){if(d[o.k]!==o.d)p.push(d[o.k])});return p.length?p.join(', '):'classic'}
+function describe(d){var p=[];OPTS.forEach(function(o){if(o.multi){if(d[o.k].length)p.push('+ '+d[o.k].join(' + '))}else if(d[o.k]!==o.d)p.push(d[o.k])});return p.length?p.join(', '):'classic'}
 function orderText(){
   var name=$('nm').value.trim()||'(add your name)';
   var lines=['🪿🧋🎄 Silly Goosies Cafe order for '+name+':'];
@@ -173,8 +173,8 @@ function renderDrinks(){
       var row=el('div',{class:'opt'},[el('div',{class:'t',text:o.t})]);
       var chips=el('div',{class:'chips',role:'group','aria-label':o.t+' for drink '+(i+1)});
       o.v.forEach(function(v){
-        var ch=el('button',{class:'chip'+(o.k==='foam'||o.k==='top'?' g':''),type:'button',text:v,'aria-pressed':String(d[o.k]===v)});
-        ch.onclick=function(){d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))});refresh()};
+        var ch=el('button',{class:'chip'+(o.k==='foam'||o.k==='top'?' g':''),type:'button',text:v,'aria-pressed':String(o.multi?d[o.k].indexOf(v)>-1:d[o.k]===v)});
+        ch.onclick=function(){if(o.multi){var ix=d[o.k].indexOf(v);if(ix>-1)d[o.k].splice(ix,1);else d[o.k].push(v);ch.setAttribute('aria-pressed',String(ix===-1))}else{d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))})}refresh()};
         chips.appendChild(ch)});
       row.appendChild(chips); wrap.appendChild(row)});
     box.appendChild(wrap)});
