@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Café Boba Orders</title>
+<meta name="description" content="Build your brown sugar boba milk tea with pandan cold foam, then copy your order into the group chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--card:#fffaf1;--ink:#2e2118;--mute:#7a6755;--line:#e3d5bf;--brown:#6b3f22;--brown-d:#4a2a14;--pandan:#5f9a5a;--pandan-l:#dcebd5;--board:#2b2a26;--chalk:#f3eee2;--err:#b3382c}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1611;--card:#271e17;--ink:#f3e9db;--mute:#b3a08b;--line:#43352a;--brown:#d29a67;--brown-d:#e6b283;--pandan:#8cc486;--pandan-l:#2c3d29;--board:#14130f;--chalk:#f3eee2;--err:#ff8c7d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{text-align:center;padding:18px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.hero h1{font-size:38px;line-height:1.05;margin:8px 0 6px;color:var(--brown-d)}
+.hero p{margin:0;color:var(--mute)}
+.pill{display:inline-block;margin-top:12px;padding:6px 12px;border:1px dashed var(--brown);border-radius:99px;font-size:13px;color:var(--brown-d)}
+.board{background:var(--board);color:var(--chalk);border-radius:16px;padding:20px 20px 18px;margin:20px 0;border:6px solid #8a5a33}
+.board h2{font-size:22px;color:var(--chalk)}
+.board .sub{opacity:.75;font-size:14px;margin:2px 0 14px}
+.layers{display:flex;gap:16px;align-items:center}
+.cup{flex:0 0 74px;height:120px;border:2px solid var(--chalk);border-radius:6px 6px 16px 16px;overflow:hidden;display:flex;flex-direction:column}
+.cup i{display:block}
+.l-foam{height:22%;background:#9fd193}.l-tea{height:48%;background:#9a6a3d}.l-boba{height:30%;background:#2a1a10;background-image:radial-gradient(circle,#5a3a22 28%,transparent 30%);background-size:12px 12px}
+.board ol{margin:0;padding-left:20px;font-size:14px}
+.board li{margin:3px 0}
+.board li b{color:#b9e3ae}
+</style>
+<header class="hero">
+  <div class="eyebrow">Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
+  <h1>Home Caf&eacute;</h1>
+  <p>Build your boba, copy it, and paste it in the group chat. I'll make every cup fresh before we leave.</p>
+  <span class="pill">Orders close Tue 2:00 PM</span>
+</header>
+
+<section class="board" aria-label="Menu">
+  <h2>Brown Sugar Boba Milk Tea</h2>
+  <div class="sub">with pandan cold foam &middot; the only thing on the menu</div>
+  <div class="layers">
+    <div class="cup" aria-hidden="true"><i class="l-foam"></i><i class="l-tea"></i><i class="l-boba"></i></div>
+    <ol>
+      <li><b>Pandan cold foam</b> on top</li>
+      <li>Assam black milk tea</li>
+      <li>Ice</li>
+      <li>Homemade brown sugar pearls with tiger stripes</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.card h2{font-size:22px;margin-bottom:12px}
+label.f{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--brown);outline-offset:1px}
+.drink{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.drink:first-of-type{border-top:0;margin-top:12px;padding-top:0}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dh h3{font-size:17px}
+.opt{margin:10px 0}
+.opt .t{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff7ec;font-weight:700}
+.chip.g[aria-pressed=true]{background:var(--pandan);border-color:var(--pandan);color:#10260d}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:14px 18px;border-radius:14px;border:0;background:var(--brown);color:#fff7ec;cursor:pointer;width:100%;margin-top:14px;min-height:50px}
+.btn.ghost{background:transparent;color:var(--brown-d);border:1px solid var(--brown)}
+.link{background:none;border:0;color:var(--err);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline}
+textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:none;min-height:120px}
+.msg{font-size:14px;margin-top:10px;min-height:1.2em;color:var(--mute)}
+.msg.ok{color:var(--pandan);font-weight:700}
+.msg.err{color:var(--err)}
+.steps{background:var(--pandan-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
+</style>
+<section class="card" id="formCard">
+  <h2>Build your drink</h2>
+  <label class="f" for="nm">Name for the cup</label>
+  <input type="text" id="nm" maxlength="30" placeholder="e.g. Jess" autocomplete="given-name">
+  <div id="drinks"></div>
+  <button class="btn ghost" type="button" id="addBtn">+ Add a second drink</button>
+</section>
+
+<section class="card" id="orderCard">
+  <h2>Send it to me</h2>
+  <p class="steps">Tap <b>Copy my order</b>, then paste it into the group chat. That's it!</p>
+  <textarea id="out" readonly aria-label="Your order text"></textarea>
+  <button class="btn" type="button" id="copyBtn">Copy my order</button>
+  <div class="msg" id="msg" role="status"></div>
+</section>
+<footer>Made with brown sugar and a mason jar.</footer>
+
+</div>
+
+<script>
+(function(){
+var MAX_PER=2;
+var OPTS=[
+ {k:'sweet',t:'Sweetness',v:['Regular','Less sweet'],d:'Regular'},
+ {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
+ {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls'],d:'Regular'},
+ {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'}
+];
+var $=function(id){return document.getElementById(id)};
+function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function newDrink(){var d={};OPTS.forEach(function(o){d[o.k]=o.d});return d}
+var drinks=[newDrink()];
+
+function describe(d){var p=[];OPTS.forEach(function(o){if(d[o.k]!==o.d)p.push(d[o.k])});return p.length?p.join(', '):'classic'}
+function orderText(){
+  var name=$('nm').value.trim()||'(add your name)';
+  var lines=['🧋 Home Café order for '+name+':'];
+  drinks.forEach(function(d,i){lines.push((drinks.length>1?(i+1)+'. ':'- ')+'Brown sugar boba pandan milk tea ('+describe(d)+')')});
+  return lines.join('\n');
+}
+function refresh(){$('out').value=orderText();$('msg').textContent='';$('msg').className='msg'}
+
+function renderDrinks(){
+  var box=$('drinks'); box.textContent='';
+  drinks.forEach(function(d,i){
+    var wrap=el('div',{class:'drink'});
+    var h=el('div',{class:'dh'},[el('h3',{text:'Drink '+(i+1)})]);
+    if(drinks.length>1){var r=el('button',{class:'link',type:'button',text:'Remove'});r.onclick=function(){drinks.splice(i,1);renderDrinks()};h.appendChild(r)}
+    wrap.appendChild(h);
+    OPTS.forEach(function(o){
+      var row=el('div',{class:'opt'},[el('div',{class:'t',text:o.t})]);
+      var chips=el('div',{class:'chips',role:'group','aria-label':o.t+' for drink '+(i+1)});
+      o.v.forEach(function(v){
+        var ch=el('button',{class:'chip'+(o.k==='foam'?' g':''),type:'button',text:v,'aria-pressed':String(d[o.k]===v)});
+        ch.onclick=function(){d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))});refresh()};
+        chips.appendChild(ch)});
+      row.appendChild(chips); wrap.appendChild(row)});
+    box.appendChild(wrap)});
+  $('addBtn').style.display=drinks.length<MAX_PER?'':'none';
+  refresh();
+}
+$('addBtn').onclick=function(){if(drinks.length<MAX_PER){drinks.push(newDrink());renderDrinks()}};
+$('nm').oninput=refresh;
+
+function done(ok){var m=$('msg');m.textContent=ok?'Copied! Now paste it in the group chat.':'Couldn’t copy automatically. Press and hold the text above, choose Copy, and paste it in the group chat.';m.className='msg '+(ok?'ok':'err')}
+$('copyBtn').onclick=function(){
+  if(!$('nm').value.trim()){$('msg').textContent='Add a name for the cup first.';$('msg').className='msg err';$('nm').focus();return}
+  var t=orderText();
+  function fallback(){var ta=$('out');ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.setAttribute('readonly','');done(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)}else fallback();
+};
+renderDrinks();
+})();
+</script>
+</body>
+</html>
