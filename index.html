@@ -77,7 +77,7 @@ footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
       <a class="btn y" href="#projects">Things I do</a><a class="btn" href="resume.pdf" target="_blank">Resume</a>
     </div>
     <div class="me">
-      <div id="bubble" role="status">psst, tap me</div>
+      <div id="bubble" role="status">hi</div>
       <button id="avatar" type="button" aria-label="Tap Thomas"><img src="img/web/avatar.webp" alt="Cartoon of Thomas waving"></button>
     </div>
   </header>
@@ -122,7 +122,7 @@ load('data/projects.json',function(list){
 });
 
 /* tap the avatar: new line each time, the last line opens the hidden art */
-var lines=["hi", "what's up?", "currently? in seattle", "learn more about me below", "got any book recs?", "that tickles", "okay you can stop now", "there's nothing else", "personal space please", "fine, here."],taps=0;
+var lines=["what's up?", "currently? in seattle", "learn more about me below", "got any book recs?", "that tickles", "okay you can stop now", "there's nothing else", "personal space please", "fine, here."],taps=0;
 var avatar=document.getElementById('avatar'),bubble=document.getElementById('bubble'),secret=document.getElementById('secret');
 avatar.addEventListener('click',function(){
   taps++;
