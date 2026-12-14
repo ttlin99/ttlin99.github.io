@@ -39,6 +39,12 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 .job p{margin:4px 0 0;color:var(--mute)}
 .job.now{background:#fff3c4}
 .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 6px 14px 2px;scrollbar-width:thin}
+.rail{position:relative}
+.arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,253,247,.7);color:var(--ink);font:700 28px/1 sans-serif;padding:0 0 4px;cursor:pointer;opacity:.7}
+.arrow:hover,.arrow:focus-visible{opacity:1}
+.arrow.l{left:-10px}.arrow.r{right:-10px}
+.arrow:disabled{visibility:hidden}
+@media (hover:hover) and (pointer:fine){.arrow{display:block}}
 .proj{flex:0 0 172px;scroll-snap-align:start;padding:12px 14px;color:inherit;text-decoration:none;display:block}
 .proj img{display:block;width:44px;height:44px;object-fit:contain;background:#3f3f3f;border-radius:10px;margin-bottom:8px}
 .proj b{display:block;line-height:1.2}
@@ -99,7 +105,11 @@ footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
   <section id="projects">
     <h2><span>Things I do</span></h2>
     <p>Feel free to ask!</p>
-    <div class="carousel" id="projGrid" tabindex="0" aria-label="Things I do, swipe to see more"></div>
+    <div class="rail">
+      <div class="carousel" id="projGrid" tabindex="0" aria-label="Things I do, swipe to see more"></div>
+      <button class="arrow l" id="carPrev" type="button" aria-label="Scroll left">&#8249;</button>
+      <button class="arrow r" id="carNext" type="button" aria-label="Scroll right">&#8250;</button>
+    </div>
   </section>
 </main>
 <footer id="contact">
@@ -185,6 +195,15 @@ book.addEventListener('pointerup',function(e){
   show(at&&e.clientX-r.left<r.width*.3?at-1:at+1);
 });
 book.addEventListener('dragstart',function(e){e.preventDefault()});
+
+/* arrows for mouse users; touch screens just swipe */
+var rail=document.getElementById('projGrid'),carPrev=document.getElementById('carPrev'),carNext=document.getElementById('carNext');
+function arrows(){carPrev.disabled=rail.scrollLeft<8;carNext.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8}
+carPrev.addEventListener('click',function(){rail.scrollBy({left:-372,behavior:'smooth'})});
+carNext.addEventListener('click',function(){rail.scrollBy({left:372,behavior:'smooth'})});
+rail.addEventListener('scroll',arrows);
+new MutationObserver(arrows).observe(rail,{childList:true});
+addEventListener('resize',arrows);arrows();
 </script>
 </body>
 </html>
