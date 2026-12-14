@@ -9,24 +9,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Montserrat:wght@500;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--kraft:#c8ab88;--paper:#fffdf8;--blush:#f2dccf;--rose:#e2bfae;--ink:#3b2721;--mute:#85685b;--leaf:#a9806a;--brown:#6b3f22;--pandan:#6aa665;--pandan-l:#e3f0dc;--err:#b3382c}
+:root{--kraft:#1f4a3a;--paper:#fffdf8;--blush:#e6f0ea;--rose:#e9bdb8;--ink:#2d2224;--mute:#7a5f5c;--leaf:#2f6b4f;--red:#c0393a;--brown:#6b3f22;--pandan:#6aa665;--pandan-l:#e3f0dc;--err:#b3382c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--kraft);background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 9px);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2f6b4f 0,#1f4a3a 55%,#163528 100%);background-attachment:fixed;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05}
-.page{max-width:580px;margin:0 auto;padding:22px 14px 50px}
+.page{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:22px 14px 50px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(4px 4px at 150px 60px,rgba(255,255,255,.9),transparent),radial-gradient(2px 2px at 60px 180px,#fff,transparent),radial-gradient(3px 3px at 180px 150px,rgba(255,255,255,.8),transparent);background-size:200px 200px;animation:fall 16s linear infinite}
+.snow.b{background-size:290px 290px;opacity:.6;animation-duration:26s;animation-direction:reverse}
+@keyframes fall{from{background-position:0 0}to{background-position:40px 600px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div><div class="snow b" aria-hidden="true"></div>
 <div class="page">
 
 <style>
 .sheet{position:relative;background:var(--paper);border-radius:10px;padding:14px;box-shadow:0 10px 24px rgba(60,35,20,.25);margin-top:14px}
-.frame{border:10px solid var(--blush);outline:2px solid var(--rose);outline-offset:-10px;border-radius:6px;padding:62px 18px 26px;position:relative;overflow:hidden}
-.rings{position:absolute;top:-4px;left:34px;right:34px;height:26px;z-index:3;background-image:radial-gradient(ellipse 5px 8px at 50% 55%,#fff 55%,#d9b9a6 58%,#d9b9a6 75%,transparent 78%);background-size:18px 26px;background-repeat:repeat-x}
-.banner{position:absolute;z-index:4;top:22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(86%,380px);background:var(--blush);border:2px solid var(--ink);border-radius:6px;padding:10px 14px 8px;text-align:center;box-shadow:3px 3px 0 rgba(59,39,33,.18)}
+.frame{border:10px solid var(--red);outline:2px solid #f3d9d6;outline-offset:-10px;border-radius:6px;padding:62px 18px 26px;position:relative;overflow:hidden}
+.rings{position:absolute;top:-4px;left:34px;right:34px;height:26px;z-index:3;background-image:radial-gradient(ellipse 5px 8px at 50% 55%,#fff 55%,#cfd8d2 58%,#cfd8d2 75%,transparent 78%);background-size:18px 26px;background-repeat:repeat-x}
+.banner{position:absolute;z-index:4;top:22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(86%,380px);background:var(--blush);border:2px solid var(--ink);border-radius:6px;padding:10px 14px 8px;text-align:center;box-shadow:3px 3px 0 rgba(192,57,58,.35)}
 .banner b{font-family:'Yellowtail',cursive;font-weight:400;font-size:38px;line-height:1;color:var(--ink);display:block}
-.banner small{font-family:'Yellowtail',cursive;font-size:17px;color:var(--mute);position:absolute;right:12px;bottom:4px}
+.banner small{font-family:'Yellowtail',cursive;font-size:17px;color:var(--red);position:absolute;right:12px;bottom:4px}
 .leaf{position:absolute;width:64px;height:64px;opacity:.9;z-index:1}
 .leaf.a{left:-10px;bottom:-12px;transform:rotate(18deg)}
 .leaf.b{right:-12px;top:150px;transform:rotate(-24deg) scaleX(-1);width:54px;height:54px}
@@ -34,7 +38,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .eyebrow{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-top:6px}
 .menu-t{text-align:center;font-size:44px;letter-spacing:.28em;margin:6px 0 4px;padding-left:.28em}
 .lead{text-align:center;color:var(--mute);margin:0 auto;max-width:400px;font-size:15px}
-.pill{display:table;margin:12px auto 0;padding:6px 14px;border:2px dashed var(--leaf);border-radius:99px;font-size:13px;font-weight:700;color:var(--brown)}
+.pill{display:table;margin:12px auto 0;padding:6px 14px;border:2px dashed var(--red);border-radius:99px;font-size:13px;font-weight:700;color:var(--red)}
 .sec{margin-top:26px}
 .sec h2{font-size:26px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .tick{width:20px;height:22px;flex:0 0 20px;background:
@@ -46,7 +50,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .item p{margin:0;font-size:14px;color:var(--mute)}
 .item ol{margin:8px 0 0;padding-left:18px;font-size:14px}
 .item li{margin:2px 0}
-.item li b{color:var(--pandan)}
+.item li b{color:#3f7a3a}
 .cup{flex:0 0 78px;height:128px;border:3px solid var(--ink);border-radius:6px 6px 18px 18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;position:relative}
 .cup i{display:block}
 .l-foam{height:22%;background:#a9d89e}.l-tea{height:46%;background:#a3703f}.l-boba{height:32%;background:#2c1b11;background-image:radial-gradient(circle,#6a4630 28%,transparent 30%);background-size:12px 12px}
@@ -55,16 +59,16 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
  <div class="rings" aria-hidden="true"></div>
  <div class="banner"><b>Silly Goosies</b><small>Cafe</small></div>
  <div class="frame">
-  <svg class="leaf a" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 22 14 22 30 0 12-9 22-22 26C19 56 10 46 10 34 10 18 22 12 32 4z" fill="#e6c3b0" stroke="#a9806a" stroke-width="2"/><path d="M32 60V16M32 28l-10-8M32 28l10-8M32 40l-12-8M32 40l12-8M32 50l-9-7M32 50l9-7" stroke="#a9806a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-  <svg class="leaf b" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 8 22 14 22 30 0 12-9 22-22 26C19 56 10 46 10 34 10 18 22 12 32 4z" fill="#e6c3b0" stroke="#a9806a" stroke-width="2"/><path d="M32 60V16M32 28l-10-8M32 28l10-8M32 40l-12-8M32 40l12-8M32 50l-9-7M32 50l9-7" stroke="#a9806a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <svg class="leaf a" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 38c6-14 18-22 30-20-2 14-12 26-30 20z" fill="#2f6b4f" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><path d="M26 44c2-14 12-26 26-28 2 14-6 26-26 28z" fill="#3f8a63" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="40" r="6" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="40" cy="45" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="23" cy="47" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/></svg>
+  <svg class="leaf b" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 38c6-14 18-22 30-20-2 14-12 26-30 20z" fill="#2f6b4f" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><path d="M26 44c2-14 12-26 26-28 2 14-6 26-26 28z" fill="#3f8a63" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="40" r="6" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="40" cy="45" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="23" cy="47" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/></svg>
   <div class="inner">
-   <div class="eyebrow">Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
+   <div class="eyebrow">Winter Menu &middot; Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
    <h1 class="menu-t">Menu</h1>
-   <p class="lead">Build your boba, copy it, and paste it in the group chat. Every cup is made fresh right before we leave. &#129083;</p>
+   <p class="lead">Build your boba, copy it, and paste it in the group chat. Every cup is made fresh right before we leave. &#10052;&#65039;</p>
    <span class="pill">Orders close Tue 2:00 PM</span>
 
    <section class="sec">
-    <h2><span class="tick" aria-hidden="true"></span>Today's Sip</h2>
+    <h2><span class="tick" aria-hidden="true"></span>Cozy Sip</h2>
     <div class="item">
      <div class="cup" aria-hidden="true"><i class="l-foam"></i><i class="l-tea"></i><i class="l-boba"></i></div>
      <div>
@@ -97,16 +101,16 @@ input[type=text]:focus,textarea:focus{outline:3px solid var(--leaf);outline-offs
 .chip{font:inherit;font-size:15px;padding:9px 14px;border-radius:99px;border:2px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff8ef;font-weight:700}
 .chip.g[aria-pressed=true]{background:var(--pandan);border-color:var(--pandan);color:#102a0e}
-.btn{font:inherit;font-weight:800;font-size:16px;letter-spacing:.03em;padding:14px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff8ef;cursor:pointer;width:100%;margin-top:14px;min-height:52px;box-shadow:3px 3px 0 var(--rose)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rose)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:none}
+.btn{font:inherit;font-weight:800;font-size:16px;letter-spacing:.03em;padding:14px 18px;border-radius:14px;border:2px solid #8f2428;background:var(--red);color:#fff8ef;cursor:pointer;width:100%;margin-top:14px;min-height:52px;box-shadow:3px 3px 0 #1f4a3a}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1f4a3a}
+.btn.ghost{background:#fff;color:var(--red);box-shadow:none}
 .link{background:none;border:0;color:var(--err);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline}
 textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;border:2px solid var(--rose);background:#fff;color:var(--ink);resize:none;min-height:120px}
 .msg{font-size:14px;margin-top:10px;min-height:1.2em;color:var(--mute)}
 .msg.ok{color:#3f7a3a;font-weight:700}
 .msg.err{color:var(--err)}
 .steps{background:var(--pandan-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
-footer{text-align:center;color:#4b3326;font-size:14px;margin-top:22px;font-family:'Yellowtail',cursive;font-size:20px}
+footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-family:'Yellowtail',cursive;font-size:20px}
 </style>
 <div class="sheet">
  <div class="frame" style="padding-top:22px">
@@ -129,7 +133,7 @@ footer{text-align:center;color:#4b3326;font-size:14px;margin-top:22px;font-famil
   </div>
  </div>
 </div>
-<footer>Stay silly. See you Tuesday!</footer>
+<footer>Stay silly. Merry everything!</footer>
 
 </div>
 
@@ -150,7 +154,7 @@ var drinks=[newDrink()];
 function describe(d){var p=[];OPTS.forEach(function(o){if(d[o.k]!==o.d)p.push(d[o.k])});return p.length?p.join(', '):'classic'}
 function orderText(){
   var name=$('nm').value.trim()||'(add your name)';
-  var lines=['🪿🧋 Silly Goosies Cafe order for '+name+':'];
+  var lines=['🪿🧋🎄 Silly Goosies Cafe order for '+name+':'];
   drinks.forEach(function(d,i){lines.push((drinks.length>1?(i+1)+'. ':'- ')+'Brown sugar boba pandan milk tea ('+describe(d)+')')});
   return lines.join('\n');
 }
