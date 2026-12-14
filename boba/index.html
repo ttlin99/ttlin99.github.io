@@ -18,7 +18,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .snow.b{background-size:290px 290px;opacity:.6;animation-duration:26s;animation-direction:reverse}
 @keyframes fall{from{background-position:0 0}to{background-position:40px 600px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:360px){.banner b{font-size:30px}.banner small{font-size:15px}.menu-t{font-size:34px;letter-spacing:.18em;padding-left:.18em}.hero h1,.sec h2{font-size:22px}}
+@media (max-width:360px){.menu-t{font-size:34px;letter-spacing:.18em;padding-left:.18em}.hero h1,.sec h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -29,10 +29,13 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .sheet{position:relative;background:var(--paper);border-radius:10px;padding:10px;box-shadow:0 10px 24px rgba(60,35,20,.25);margin-top:14px}
 .frame{border:10px solid var(--red);outline:2px solid #f3d9d6;outline-offset:-10px;border-radius:6px;padding:62px 14px 26px;position:relative;overflow:hidden;overflow:clip}
 .rings{position:absolute;top:-4px;left:34px;right:34px;height:26px;z-index:3;background-image:radial-gradient(ellipse 5px 8px at 50% 55%,#fff 55%,#cfd8d2 58%,#cfd8d2 75%,transparent 78%);background-size:18px 26px;background-repeat:repeat-x}
-.banner{position:absolute;z-index:4;top:22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(86%,380px);background:var(--blush);border:2px solid var(--ink);border-radius:6px;padding:10px 14px 8px;text-align:center;box-shadow:3px 3px 0 rgba(192,57,58,.35)}
-.banner b{font-family:'Yellowtail',cursive;font-weight:400;font-size:38px;line-height:1;color:var(--ink);display:block}
-.banner small{font-family:'Yellowtail',cursive;font-size:17px;color:var(--red);position:absolute;right:12px;bottom:4px}
-.leaf{position:absolute;width:64px;height:64px;z-index:1}
+.banner{position:absolute;z-index:4;top:12px;left:50%;transform:translateX(-50%);width:min(98%,330px);height:66px;background:url(img/decor/blank_ribbon.png?v=1) center/100% 100% no-repeat}
+@supports (aspect-ratio:1/1){.banner{height:auto;aspect-ratio:600/122}}
+.banner .t{position:absolute;left:15%;right:15%;top:6%;bottom:33%;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+
+.banner b{font-family:'Yellowtail',cursive;font-weight:400;font-size:clamp(22px,7.6vw,32px);line-height:1;color:var(--ink);display:block}
+.banner small{font-family:'Yellowtail',cursive;font-size:clamp(13px,3.8vw,16px);color:var(--red);align-self:flex-end;margin-bottom:2px;line-height:1}
+.leaf{position:absolute;width:58px;height:auto;z-index:1;pointer-events:none}
 .leaf.a{left:-6px;bottom:-6px}
 .leaf.b{right:-6px;bottom:-6px;transform:scaleX(-1)}
 .inner{position:relative;z-index:2}
@@ -40,12 +43,10 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .menu-t{text-align:center;font-size:44px;letter-spacing:.28em;margin:6px 0 4px;padding-left:.28em}
 .lead{text-align:center;color:var(--mute);margin:0 auto;max-width:400px;font-size:15px}
 .pill{display:table;margin:12px auto 0;padding:6px 14px;border:2px dashed var(--red);border-radius:99px;font-size:13px;font-weight:700;color:var(--red)}
+.uline{display:block;width:150px;max-width:50%;height:auto;margin:-2px auto 10px}
 .sec{margin-top:26px}
 .sec h2{font-size:26px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.tick{width:20px;height:22px;flex:0 0 20px;background:
- linear-gradient(var(--ink),var(--ink)) 0 70%/10px 3px no-repeat,
- linear-gradient(var(--ink),var(--ink)) 3px 35%/12px 3px no-repeat,
- linear-gradient(var(--ink),var(--ink)) 8px 0/14px 3px no-repeat;transform:rotate(-10deg)}
+.tick{width:26px;height:auto;flex:0 0 26px;margin-top:-4px}
 .item{display:flex;gap:16px;align-items:center}
 .item h3{font-size:19px;margin-bottom:4px}
 .item p{margin:0;font-size:14px;color:var(--mute)}
@@ -58,13 +59,14 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 </style>
 <div class="sheet">
  <div class="rings" aria-hidden="true"></div>
- <div class="banner"><b>Silly Goosies</b><small>Cafe</small></div>
- <div class="frame" style="padding-bottom:54px">
-  <svg class="leaf a" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58C20 46 34 32 52 10" stroke="#5b7a3a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8dbd6b" stroke="#3d6b3a" stroke-width="1.8"><ellipse cx="11" cy="42" rx="9" ry="4.5" transform="rotate(-110 11 42)"/><ellipse cx="26" cy="52" rx="9" ry="4.5" transform="rotate(-10 26 52)"/><ellipse cx="23" cy="29" rx="9" ry="4.5" transform="rotate(-110 23 29)"/><ellipse cx="38" cy="40" rx="9" ry="4.5" transform="rotate(-10 38 40)"/><ellipse cx="35" cy="15" rx="9" ry="4.5" transform="rotate(-110 35 15)"/><ellipse cx="50" cy="26" rx="9" ry="4.5" transform="rotate(-10 50 26)"/></g><g fill="#fffdf2" stroke="#bdb89c" stroke-width="1.4"><circle cx="28" cy="38" r="3.4"/><circle cx="34" cy="34" r="3.4"/><circle cx="31" cy="42" r="3.4"/></g><path d="M13 55l-8-5v10zM13 55l8-5v10z" fill="#c0393a" stroke="#8f2428" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="55" r="2.4" fill="#8f2428"/></svg>
-  <svg class="leaf b" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58C20 46 34 32 52 10" stroke="#5b7a3a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8dbd6b" stroke="#3d6b3a" stroke-width="1.8"><ellipse cx="11" cy="42" rx="9" ry="4.5" transform="rotate(-110 11 42)"/><ellipse cx="26" cy="52" rx="9" ry="4.5" transform="rotate(-10 26 52)"/><ellipse cx="23" cy="29" rx="9" ry="4.5" transform="rotate(-110 23 29)"/><ellipse cx="38" cy="40" rx="9" ry="4.5" transform="rotate(-10 38 40)"/><ellipse cx="35" cy="15" rx="9" ry="4.5" transform="rotate(-110 35 15)"/><ellipse cx="50" cy="26" rx="9" ry="4.5" transform="rotate(-10 50 26)"/></g><g fill="#fffdf2" stroke="#bdb89c" stroke-width="1.4"><circle cx="28" cy="38" r="3.4"/><circle cx="34" cy="34" r="3.4"/><circle cx="31" cy="42" r="3.4"/></g><path d="M13 55l-8-5v10zM13 55l8-5v10z" fill="#c0393a" stroke="#8f2428" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="55" r="2.4" fill="#8f2428"/></svg>
+ <div class="banner" role="img" aria-label="Silly Goosies Cafe"><span class="t"><b>Silly Goosies</b><small>Cafe</small></span></div>
+ <div class="frame" style="padding-top:80px;padding-bottom:54px">
+  <img class="leaf a" src="img/decor/mistletoe.png?v=1" alt="">
+  <img class="leaf b" src="img/decor/mistletoe.png?v=1" alt="">
   <div class="inner">
    <div class="eyebrow">Winter Menu &middot; Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
    <h1 class="menu-t">Menu</h1>
+   <img class="uline" src="img/decor/red_underline.png?v=1" alt="">
    <p class="lead">Build your boba, copy it, and paste it in the group chat. Every cup is made fresh right before we leave. &#10052;&#65039;</p>
    <span class="pill">Orders close Tue 2:00 PM</span>
 
@@ -97,6 +99,14 @@ textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:
 .msg.ok{color:#3f7a3a;font-weight:700}
 .msg.err{color:var(--err)}
 .steps{background:var(--pandan-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+
+.scene{position:relative;height:130px;margin-top:18px}
+.scene img{position:absolute;height:auto;pointer-events:none}
+.scene .sb{left:0;bottom:0;width:100%}
+.scene .sm{left:7%;bottom:22px;width:72px}
+.scene .tr{left:34%;bottom:26px;width:56px}
+.scene .g1{right:22%;bottom:24px;width:50px}
+.scene .g2{right:8%;bottom:22px;width:44px}
 footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-family:'Yellowtail',cursive;font-size:20px}
 
 .cupstack{position:relative;width:100%;height:0;padding-bottom:175%}
@@ -123,13 +133,13 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
  <div class="frame" style="padding-top:22px">
   <div class="inner">
    <section id="formCard">
-    <h2 style="font-size:26px;display:flex;align-items:center;gap:10px"><span class="tick" aria-hidden="true"></span>Build Your Drink</h2>
+    <h2 style="font-size:26px;display:flex;align-items:center;gap:10px"><img class="tick" src="img/decor/accent_red.png?v=1" alt="">Build Your Drink</h2>
     <div id="drinks"></div>
     <button class="btn ghost" type="button" id="addBtn">+ Add another drink</button>
    </section>
 
    <section class="sec" id="orderCard">
-    <h2><span class="tick" aria-hidden="true"></span>Send It To Me</h2>
+    <h2><img class="tick" src="img/decor/accent_red.png?v=1" alt="">Send It To Me</h2>
     <p class="steps">Tap <b>Copy order</b>, then paste it into the group chat. That's it!</p>
     <textarea id="out" readonly aria-label="Your order text"></textarea>
     <button class="btn" type="button" id="copyBtn">Copy order</button>
@@ -138,6 +148,7 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
   </div>
  </div>
 </div>
+<div class="scene" aria-hidden="true"><img class="sb" src="img/decor/snowbank_wide.png?v=1" alt=""><img class="sm" src="img/decor/snowman.png?v=1" alt=""><img class="tr" src="img/decor/christmas_tree.png?v=1" alt=""><img class="g1" src="img/decor/gift_red.png?v=1" alt=""><img class="g2" src="img/decor/gift_green.png?v=1" alt=""></div>
 <footer>Stay silly. Merry everything!</footer>
 
 </div>
