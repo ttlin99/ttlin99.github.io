@@ -178,7 +178,7 @@ var BASE='img/layers/';
 var Z=[['cup_back',1],['tea_regular',2],['tea_less_sweet',2],['stripes',3],['ice_regular',4],['ice_light',4],['pearls_regular',5],['pearls_extra',5],['grass_jelly_on_pearls',6],['grass_jelly_no_pearls',6],['coconut_jelly_on_pearls',6],['coconut_jelly_no_pearls',6],['foam_regular',7],['foam_extra',7],['straw',8],['glass_front',9]];
 function buildStack(){
   var st=el('div',{class:'cupstack',role:'img'}),L={};
-  Z.forEach(function(z){var im=el('img',{src:BASE+z[0]+'.png',alt:'',draggable:'false'});im.style.zIndex=z[1];im.style.display='none';st.appendChild(im);L[z[0]]=im});
+  Z.forEach(function(z){var im=el('img',{src:BASE+z[0]+'.png?v=2',alt:'',draggable:'false'});im.style.zIndex=z[1];im.style.display='none';st.appendChild(im);L[z[0]]=im});
   function show(n,on){L[n].style.display=on?'':'none'}
   return {el:st,update:function(d){
     var pearls=d.pearls!=='No boba', foam=d.foam!=='No foam';
