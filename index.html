@@ -40,6 +40,8 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 .job.now{background:#fff3c4}
 .carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 6px 14px 2px;scrollbar-width:thin}
 .rail{position:relative}
+/* fade the right edge while there is more to see */
+.carousel.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
 .arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,253,247,.7);color:var(--ink);font:700 28px/1 sans-serif;padding:0 0 4px;cursor:pointer;opacity:.7}
 .arrow:hover,.arrow:focus-visible{opacity:1}
 .arrow.l{left:-10px}.arrow.r{right:-10px}
@@ -50,6 +52,7 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 .proj img{display:block;width:44px;height:44px;object-fit:contain;background:#3f3f3f;border-radius:10px;margin-bottom:8px}
 .proj b{display:block;line-height:1.2}
 .proj small{display:block;color:var(--blue);font-weight:700;font-size:16px;line-height:1.3;margin-top:4px}
+@media (max-width:600px){.proj{flex-basis:max(112px,calc((100% - 28px) / 2.4));padding:12px 11px}}
 a.proj:hover,a.proj:focus-visible{transform:translateY(-2px)}
 #secret{padding-top:40px}
 #book{position:relative;width:min(100%,380px);aspect-ratio:3/4;margin:0 auto;perspective:1400px;touch-action:pan-y;transform-origin:50% 100%}
@@ -195,7 +198,7 @@ book.addEventListener('dragstart',function(e){e.preventDefault()});
 
 /* arrows for mouse users; touch screens just swipe */
 var rail=document.getElementById('projGrid'),carPrev=document.getElementById('carPrev'),carNext=document.getElementById('carNext');
-function arrows(){carPrev.disabled=rail.scrollLeft<8;carNext.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8}
+function arrows(){carPrev.disabled=rail.scrollLeft<8;carNext.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8;rail.classList.toggle('more',!carNext.disabled)}
 carPrev.addEventListener('click',function(){rail.scrollBy({left:-372,behavior:'smooth'})});
 carNext.addEventListener('click',function(){rail.scrollBy({left:372,behavior:'smooth'})});
 rail.addEventListener('scroll',arrows);
