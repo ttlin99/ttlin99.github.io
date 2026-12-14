@@ -79,7 +79,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
        <li>Assam black milk tea</li>
        <li>Ice</li>
        <li>Tiger-striped brown sugar pearls</li>
-       <li>Optional: <b>grass jelly</b>, <b>coconut jelly</b>, <b>pudding</b></li>
+       <li>Optional: <b>grass jelly</b>, <b>coconut jelly</b></li>
       </ol>
      </div>
     </div>
@@ -146,7 +146,7 @@ var OPTS=[
  {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
  {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls'],d:'Regular'},
  {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'},
- {k:'top',t:'Extra toppings (pick any)',v:['Grass jelly','Coconut jelly','Pudding'],multi:true}
+ {k:'top',t:'Extra toppings (pick any)',v:['Grass jelly','Coconut jelly'],multi:true}
 ];
 var $=function(id){return document.getElementById(id)};
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
