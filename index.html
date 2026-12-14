@@ -177,7 +177,7 @@ function closeBook(){
 }
 function openBook(){
   load('data/art.json',function(list){
-    pages=[el('div','page cover','old sketchbook')];
+    pages=[el('div','page cover','tommy’s sketchbook')];
     list.forEach(function(a){
       var f=el('figure','page');f.append(pic(a.img,a.title),el('figcaption','',a.title));
       f.querySelector('img').loading='eager';pages.push(f);
