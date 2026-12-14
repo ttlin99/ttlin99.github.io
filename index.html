@@ -63,7 +63,13 @@ a.proj:hover,a.proj:focus-visible{transform:translateY(-2px)}
 #book{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .page img{max-width:100%;min-height:0;max-height:calc(100% - 46px);border:6px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:rotate(-1.2deg)}
 .page figcaption{font:700 22px/1.1 var(--hand);text-align:center}
+.page.back{border-radius:16px 6px 6px 16px;transform-origin:center}
 .page.back::before{left:auto;right:8px}
+.page{-webkit-backface-visibility:hidden}
+.leaf{position:absolute;inset:0;z-index:50;transform-origin:left center;transform-style:preserve-3d}
+.leaf .page{transition:none}
+.page.inside{transform:rotateY(180deg)}
+body{overflow-x:clip}
 #book.still .page{transition:none}
 .turn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
 .turn .btn{font:700 20px 'DM Sans',sans-serif;cursor:pointer;min-width:64px}
@@ -151,18 +157,26 @@ function show(n){
   prev.disabled=at===0;next.disabled=false;
   count.textContent=at?at+' / '+(pages.length-1):'';
 }
-/* from the last page: the back cover shuts, then the whole book turns over to the front */
+/* from the last page: the right side folds over the spine (right to left), then the closed book turns over */
 function closeBook(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!book.animate)return show(0);
   ready=false;prev.disabled=next.disabled=true;count.textContent='';
   book.classList.remove('drop');
-  var back=el('div','page cover back'),flat='perspective(1400px) rotateY(0deg)';
-  back.style.zIndex=pages.length+1;book.append(back);
-  back.animate([{transform:'rotateY(-110deg)',opacity:0},{opacity:1,offset:.3},{transform:'rotateY(0deg)',opacity:1}],{duration:800,easing:'ease-in-out'}).onfinish=function(){
-    var half=book.animate([{transform:flat},{transform:'perspective(1400px) rotateY(90deg)'}],{duration:550,delay:400,easing:'ease-in',fill:'forwards'});
+  /* one leaf with the last drawing on its front and the back cover on its back */
+  var leaf=el('div','leaf'),face=pages[pages.length-1].cloneNode(true),outside=el('div','page cover back inside');
+  face.style.zIndex='';leaf.append(face,outside);
+  pages.forEach(function(p){p.style.visibility='hidden'});
+  book.append(leaf);
+  var timing={duration:1100,easing:'ease-in-out',fill:'forwards'};
+  var slide=book.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],timing);
+  leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],timing).onfinish=function(){
+    var back=el('div','page cover back'),flat='perspective(1400px) rotateY(0deg)';
+    back.style.zIndex=pages.length+1;book.append(back);leaf.remove();slide.cancel();
+    var half=book.animate([{transform:flat},{transform:'perspective(1400px) rotateY(-90deg)'}],{duration:550,delay:450,easing:'ease-in',fill:'forwards'});
     half.onfinish=function(){
-      back.remove();book.classList.add('still');show(0);
-      var rest=book.animate([{transform:'perspective(1400px) rotateY(-90deg)'},{transform:flat}],{duration:550,easing:'ease-out'});
+      back.remove();book.classList.add('still');
+      pages.forEach(function(p){p.style.visibility=''});show(0);
+      var rest=book.animate([{transform:'perspective(1400px) rotateY(90deg)'},{transform:flat}],{duration:550,easing:'ease-out'});
       half.cancel();
       rest.onfinish=function(){book.classList.remove('still');ready=true};
     };
