@@ -7,19 +7,20 @@
 <meta name="description" content="Thomas Lin, software engineer at DoorDash.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#fbf6ea;--card:#fffdf7;--ink:#262330;--mute:#66606f;--blue:#1f5f99;--yellow:#ffd968;--hand:'Caveat','Comic Sans MS',cursive}
+:root{--paper:#fbf6ea;--card:#fffdf7;--ink:#262330;--mute:#66606f;--blue:#1f5f99;--yellow:#ffd968;--hand:'Caveat','Comic Sans MS',cursive;--head:'Bricolage Grotesque','DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;background:var(--paper) radial-gradient(#d9d0bd 1px,transparent 1.4px) 0 0/22px 22px}
 main,nav,footer{max-width:760px;margin:0 auto;padding:0 20px}
 nav{display:flex;justify-content:flex-end;gap:20px;padding-top:16px}
 a{color:var(--blue)}
-nav a{color:var(--ink);text-decoration:none;font:700 22px var(--hand)}
-h1,h2{font-family:var(--hand);line-height:1.05;margin:0}
-h1{font-size:clamp(48px,12vw,80px);white-space:nowrap}
-h2{font-size:42px;margin:56px 0 18px}
+nav a{color:var(--ink);text-decoration:none;font:600 16px var(--head)}
+h1,h2{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(44px,10vw,64px);white-space:nowrap}
+h2{font-size:30px;margin:56px 0 18px}
+#secret h2{font-family:var(--hand);font-size:42px;letter-spacing:0}
 h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 90%,transparent 90%)}
 .hero{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:12px;text-align:center;padding-top:8px}
 .hero>div{flex:1 1 360px}
@@ -80,7 +81,7 @@ footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
 /* sketchbook and its buttons fit on short screens */
 #book{width:min(100%,380px,max(200px,calc((100vh - 232px) * .75)));width:min(100%,380px,max(200px,calc((100svh - 232px) * .75)))}
 @media (max-height:640px) and (max-width:600px){.hero>.me{flex-basis:140px}.lead{font-size:16px;margin-bottom:10px}}
-@media (max-height:500px) and (min-width:601px){.hero{flex-wrap:nowrap}.hero>div{flex:1 1 0}.hero>.me{flex:0 0 170px;padding-top:52px}h1{font-size:56px}#secret{padding-top:12px}#secret h2{font-size:30px;margin-bottom:8px}}
+@media (max-height:500px) and (min-width:601px){.hero{flex-wrap:nowrap}.hero>div{flex:1 1 0}.hero>.me{flex:0 0 170px;padding-top:52px}h1{font-size:48px}#secret{padding-top:12px}#secret h2{font-size:30px;margin-bottom:8px}}
 /* very large monitors: scale the column up */
 @media (min-width:1900px) and (min-height:900px){main,nav,footer{zoom:1.35}}
 </style>
