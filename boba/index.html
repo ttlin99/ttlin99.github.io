@@ -29,7 +29,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .sheet{position:relative;background:var(--paper);border-radius:10px;padding:10px;box-shadow:0 10px 24px rgba(60,35,20,.25);margin-top:14px}
 .frame{border:10px solid var(--red);outline:2px solid #f3d9d6;outline-offset:-10px;border-radius:6px;padding:62px 14px 26px;position:relative;overflow:hidden;overflow:clip}
 .rings{position:absolute;top:-4px;left:34px;right:34px;height:26px;z-index:3;background-image:radial-gradient(ellipse 5px 8px at 50% 55%,#fff 55%,#cfd8d2 58%,#cfd8d2 75%,transparent 78%);background-size:18px 26px;background-repeat:repeat-x}
-.banner{position:absolute;z-index:4;top:12px;left:50%;transform:translateX(-50%);width:min(98%,330px);height:66px;background:url(img/decor/blank_ribbon.png?v=1) center/100% 100% no-repeat}
+.banner{position:absolute;z-index:4;top:12px;left:50%;transform:translateX(-50%);width:min(98%,330px);height:66px;background:url(img/decor/blank_ribbon.png?v=2) center/100% 100% no-repeat}
 @supports (aspect-ratio:1/1){.banner{height:auto;aspect-ratio:600/122}}
 .banner .t{position:absolute;left:15%;right:15%;top:6%;bottom:33%;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 
@@ -61,12 +61,12 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
  <div class="rings" aria-hidden="true"></div>
  <div class="banner" role="img" aria-label="Silly Goosies Cafe"><span class="t"><b>Silly Goosies</b><small>Cafe</small></span></div>
  <div class="frame" style="padding-top:80px;padding-bottom:54px">
-  <img class="leaf a" src="img/decor/mistletoe.png?v=1" alt="">
-  <img class="leaf b" src="img/decor/mistletoe.png?v=1" alt="">
+  <img class="leaf a" src="img/decor/mistletoe.png?v=2" alt="">
+  <img class="leaf b" src="img/decor/mistletoe.png?v=2" alt="">
   <div class="inner">
    <div class="eyebrow">Winter Menu &middot; Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
    <h1 class="menu-t">Menu</h1>
-   <img class="uline" src="img/decor/red_underline.png?v=1" alt="">
+   <img class="uline" src="img/decor/red_underline.png?v=2" alt="">
    <p class="lead">Build your boba, copy it, and paste it in the group chat. Every cup is made fresh right before we leave. &#10052;&#65039;</p>
    <span class="pill">Orders close Tue 2:00 PM</span>
 
@@ -133,13 +133,13 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
  <div class="frame" style="padding-top:22px">
   <div class="inner">
    <section id="formCard">
-    <h2 style="font-size:26px;display:flex;align-items:center;gap:10px"><img class="tick" src="img/decor/accent_red.png?v=1" alt="">Build Your Drink</h2>
+    <h2 style="font-size:26px;display:flex;align-items:center;gap:10px"><img class="tick" src="img/decor/accent_red.png?v=2" alt="">Build Your Drink</h2>
     <div id="drinks"></div>
     <button class="btn ghost" type="button" id="addBtn">+ Add another drink</button>
    </section>
 
    <section class="sec" id="orderCard">
-    <h2><img class="tick" src="img/decor/accent_red.png?v=1" alt="">Send It To Me</h2>
+    <h2><img class="tick" src="img/decor/accent_red.png?v=2" alt="">Send It To Me</h2>
     <p class="steps">Tap <b>Copy order</b>, then paste it into the group chat. That's it!</p>
     <textarea id="out" readonly aria-label="Your order text"></textarea>
     <button class="btn" type="button" id="copyBtn">Copy order</button>
@@ -148,7 +148,7 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
   </div>
  </div>
 </div>
-<div class="scene" aria-hidden="true"><img class="sb" src="img/decor/snowbank_wide.png?v=1" alt=""><img class="sm" src="img/decor/snowman.png?v=1" alt=""><img class="tr" src="img/decor/christmas_tree.png?v=1" alt=""><img class="g1" src="img/decor/gift_red.png?v=1" alt=""><img class="g2" src="img/decor/gift_green.png?v=1" alt=""></div>
+<div class="scene" aria-hidden="true"><img class="sb" src="img/decor/snowbank_wide.png?v=2" alt=""><img class="sm" src="img/decor/snowman.png?v=2" alt=""><img class="tr" src="img/decor/christmas_tree.png?v=2" alt=""><img class="g1" src="img/decor/gift_red.png?v=2" alt=""><img class="g2" src="img/decor/gift_green.png?v=2" alt=""></div>
 <footer>Stay silly. Merry everything!</footer>
 
 </div>
@@ -190,7 +190,7 @@ var BASE='img/layers/';
 var Z=[['cup_back',1],['tea_regular',2],['tea_less_sweet',2],['stripes',3],['ice_regular',4],['ice_light',4],['pearls_regular',5],['pearls_extra',5],['grass_jelly_on_pearls',6],['grass_jelly_no_pearls',6],['coconut_jelly_on_pearls',6],['coconut_jelly_no_pearls',6],['foam_regular',7],['foam_extra',7],['straw',8],['glass_front',9]];
 function buildStack(){
   var st=el('div',{class:'cupstack',role:'img'}),L={};
-  Z.forEach(function(z){var im=el('img',{src:BASE+z[0]+'.png?v=2',alt:'',draggable:'false'});im.style.zIndex=z[1];im.style.display='none';st.appendChild(im);L[z[0]]=im});
+  Z.forEach(function(z){var im=el('img',{src:BASE+z[0]+'.png?v=3',alt:'',draggable:'false'});im.style.zIndex=z[1];im.style.display='none';st.appendChild(im);L[z[0]]=im});
   function show(n,on){L[n].style.display=on?'':'none'}
   return {el:st,update:function(d){
     var pearls=d.pearls!=='No boba', foam=d.foam!=='No foam';
