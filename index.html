@@ -56,6 +56,8 @@ a.proj:hover,a.proj:focus-visible{transform:translateY(-2px)}
 #book{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .page img{max-width:100%;min-height:0;max-height:calc(100% - 46px);border:6px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:rotate(-1.2deg)}
 .page figcaption{font:700 22px/1.1 var(--hand);text-align:center}
+.page.back::before{left:auto;right:8px}
+#book.still .page{transition:none}
 .turn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
 .turn .btn{font:700 20px 'DM Sans',sans-serif;cursor:pointer;min-width:64px}
 .turn .btn:disabled{opacity:.35;cursor:default}
@@ -131,10 +133,28 @@ avatar.addEventListener('click',function(){
 
 var book=document.getElementById('book'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count'),pages=[],at=0,ready=false;
 function show(n){
-  at=n<pages.length?Math.max(0,n):0; /* past the last page closes the book */
+  if(n>=pages.length)return closeBook();
+  at=Math.max(0,n);
   pages.forEach(function(p,i){p.classList.toggle('turned',i<at);p.setAttribute('aria-hidden',i!==at)});
   prev.disabled=at===0;next.disabled=false;
   count.textContent=at?at+' / '+(pages.length-1):'';
+}
+/* from the last page: the back cover shuts, then the whole book turns over to the front */
+function closeBook(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!book.animate)return show(0);
+  ready=false;prev.disabled=next.disabled=true;count.textContent='';
+  book.classList.remove('drop');
+  var back=el('div','page cover back'),flat='perspective(1400px) rotateY(0deg)';
+  back.style.zIndex=pages.length+1;book.append(back);
+  back.animate([{transform:'rotateY(-110deg)',opacity:0},{opacity:1,offset:.3},{transform:'rotateY(0deg)',opacity:1}],{duration:800,easing:'ease-in-out'}).onfinish=function(){
+    var half=book.animate([{transform:flat},{transform:'perspective(1400px) rotateY(90deg)'}],{duration:550,delay:400,easing:'ease-in',fill:'forwards'});
+    half.onfinish=function(){
+      back.remove();book.classList.add('still');show(0);
+      var rest=book.animate([{transform:'perspective(1400px) rotateY(-90deg)'},{transform:flat}],{duration:550,easing:'ease-out'});
+      half.cancel();
+      rest.onfinish=function(){book.classList.remove('still');ready=true};
+    };
+  };
 }
 function openBook(){
   load('data/art.json',function(list){
