@@ -38,14 +38,12 @@ h2 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yello
 .job h3{margin:0;font-size:18px}
 .job p{margin:4px 0 0;color:var(--mute)}
 .job.now{background:#fff3c4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.proj{overflow:hidden;color:inherit;text-decoration:none;display:block}
-.proj img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#3f3f3f;border-bottom:2px solid var(--ink)}
-.proj div{padding:10px 14px 14px}
-.proj b{display:block}
-.proj small{color:var(--blue);font-weight:700}
-.proj p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-a.proj:hover,a.proj:focus-visible{transform:rotate(-1deg) translateY(-3px)}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 6px 14px 2px;scrollbar-width:thin}
+.proj{flex:0 0 172px;scroll-snap-align:start;padding:12px 14px;color:inherit;text-decoration:none;display:block}
+.proj img{display:block;width:44px;height:44px;object-fit:contain;background:#3f3f3f;border-radius:10px;margin-bottom:8px}
+.proj b{display:block;line-height:1.2}
+.proj small{display:block;color:var(--blue);font-weight:700;font-size:16px;line-height:1.3;margin-top:4px}
+a.proj:hover,a.proj:focus-visible{transform:translateY(-2px)}
 #secret{padding-top:40px}
 #book{position:relative;width:min(100%,380px);aspect-ratio:3/4;margin:0 auto;perspective:1400px;touch-action:pan-y;transform-origin:50% 100%}
 #book.drop{animation:drop .8s ease-in both}
@@ -97,8 +95,8 @@ footer{text-align:center;padding-top:56px;padding-bottom:40px;color:var(--mute)}
   </section>
 
   <section id="projects">
-    <h2><span>Things I've made</span></h2>
-    <div class="grid" id="projGrid"></div>
+    <h2><span>College projects</span></h2>
+    <div class="carousel" id="projGrid" tabindex="0" aria-label="College projects, swipe to see more"></div>
   </section>
 </main>
 <footer id="contact">
@@ -114,7 +112,7 @@ load('data/projects.json',function(list){
   list.forEach(function(p){
     var c=el(p.link?'a':'div','card proj'),b=el('div');
     if(p.link){c.href=p.link;c.target='_blank';c.rel='noopener'}
-    b.append(el('small','',p.year+' · '+p.tag),el('b','',p.title),el('p','',p.text));
+    b.append(el('b','',p.title),el('small','',p.year+' · '+p.tag));
     c.append(pic(p.img,''),b);
     document.getElementById('projGrid').append(c);
   });
