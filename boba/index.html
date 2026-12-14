@@ -160,12 +160,20 @@ var drinks=[newDrink()], nameEls=[];
 function describe(d){var p=[];OPTS.forEach(function(o){if(o.multi){if(d[o.k].length)p.push('+ '+d[o.k].join(' + '))}else if(d[o.k]!==o.d)p.push((o.out&&o.out[d[o.k]])||d[o.k])});return p.length?p.join(', '):'classic'}
 function orderText(){
   var name=$('nm').value.trim()||'(add your name)';
-  var lines=['🪿🧋🎄 Silly Goosies Cafe order for '+name+':'];
-  drinks.forEach(function(d,i){lines.push((drinks.length>1?(i+1)+'. ':'- ')+'Brown sugar boba pandan milk tea ('+describe(d)+')')});
+  var lines=['\ud83e\udebf\ud83e\uddcb\ud83c\udf84 SILLY GOOSIES ORDER','Name: '+name];
+  drinks.forEach(function(d,i){
+    lines.push('','Drink '+(i+1));
+    lines.push('\u2022 Sweet: '+d.sweet);
+    lines.push('\u2022 Milk: '+(d.milk==='Non-dairy'?'Lactaid':'Dairy'));
+    lines.push('\u2022 Foam: '+d.foam);
+    lines.push('\u2022 Pearls: '+d.pearls);
+    lines.push('\u2022 Ice: '+d.ice);
+    lines.push('\u2022 Toppings: '+(d.top.length?d.top.join(', '):'None'));
+  });
   return lines.join('\n');
 }
 function setNames(){var n=$('nm').value.trim()||'Your name';nameEls.forEach(function(e){e.textContent=n})}
-function refresh(){$('out').value=orderText();$('msg').textContent='';$('msg').className='msg';setNames()}
+function refresh(){var o=$('out');o.value=orderText();o.style.height='auto';o.style.height=(o.scrollHeight+6)+'px';$('msg').textContent='';$('msg').className='msg';setNames()}
 
 /* ---- the cup: stacked transparent PNG layers (bottom to top) ---- */
 var BASE='img/layers/';
