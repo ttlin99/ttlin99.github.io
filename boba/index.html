@@ -31,9 +31,9 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 .banner{position:absolute;z-index:4;top:22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(86%,380px);background:var(--blush);border:2px solid var(--ink);border-radius:6px;padding:10px 14px 8px;text-align:center;box-shadow:3px 3px 0 rgba(192,57,58,.35)}
 .banner b{font-family:'Yellowtail',cursive;font-weight:400;font-size:38px;line-height:1;color:var(--ink);display:block}
 .banner small{font-family:'Yellowtail',cursive;font-size:17px;color:var(--red);position:absolute;right:12px;bottom:4px}
-.leaf{position:absolute;width:64px;height:64px;opacity:.9;z-index:1}
-.leaf.a{left:-10px;bottom:-12px;transform:rotate(18deg)}
-.leaf.b{right:-12px;top:150px;transform:rotate(-24deg) scaleX(-1);width:54px;height:54px}
+.leaf{position:absolute;width:64px;height:64px;z-index:1}
+.leaf.a{left:-6px;bottom:-6px}
+.leaf.b{right:-6px;bottom:-6px;transform:scaleX(-1)}
 .inner{position:relative;z-index:2}
 .eyebrow{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-top:6px}
 .menu-t{text-align:center;font-size:44px;letter-spacing:.28em;margin:6px 0 4px;padding-left:.28em}
@@ -58,9 +58,9 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 <div class="sheet">
  <div class="rings" aria-hidden="true"></div>
  <div class="banner"><b>Silly Goosies</b><small>Cafe</small></div>
- <div class="frame">
-  <svg class="leaf a" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 38c6-14 18-22 30-20-2 14-12 26-30 20z" fill="#2f6b4f" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><path d="M26 44c2-14 12-26 26-28 2 14-6 26-26 28z" fill="#3f8a63" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="40" r="6" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="40" cy="45" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="23" cy="47" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/></svg>
-  <svg class="leaf b" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 38c6-14 18-22 30-20-2 14-12 26-30 20z" fill="#2f6b4f" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><path d="M26 44c2-14 12-26 26-28 2 14-6 26-26 28z" fill="#3f8a63" stroke="#1d4a36" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="40" r="6" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="40" cy="45" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/><circle cx="23" cy="47" r="5" fill="#c0393a" stroke="#8f2428" stroke-width="2"/></svg>
+ <div class="frame" style="padding-bottom:54px">
+  <svg class="leaf a" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58C20 46 34 32 52 10" stroke="#5b7a3a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8dbd6b" stroke="#3d6b3a" stroke-width="1.8"><ellipse cx="11" cy="42" rx="9" ry="4.5" transform="rotate(-110 11 42)"/><ellipse cx="26" cy="52" rx="9" ry="4.5" transform="rotate(-10 26 52)"/><ellipse cx="23" cy="29" rx="9" ry="4.5" transform="rotate(-110 23 29)"/><ellipse cx="38" cy="40" rx="9" ry="4.5" transform="rotate(-10 38 40)"/><ellipse cx="35" cy="15" rx="9" ry="4.5" transform="rotate(-110 35 15)"/><ellipse cx="50" cy="26" rx="9" ry="4.5" transform="rotate(-10 50 26)"/></g><g fill="#fffdf2" stroke="#bdb89c" stroke-width="1.4"><circle cx="28" cy="38" r="3.4"/><circle cx="34" cy="34" r="3.4"/><circle cx="31" cy="42" r="3.4"/></g><path d="M13 55l-8-5v10zM13 55l8-5v10z" fill="#c0393a" stroke="#8f2428" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="55" r="2.4" fill="#8f2428"/></svg>
+  <svg class="leaf b" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 58C20 46 34 32 52 10" stroke="#5b7a3a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8dbd6b" stroke="#3d6b3a" stroke-width="1.8"><ellipse cx="11" cy="42" rx="9" ry="4.5" transform="rotate(-110 11 42)"/><ellipse cx="26" cy="52" rx="9" ry="4.5" transform="rotate(-10 26 52)"/><ellipse cx="23" cy="29" rx="9" ry="4.5" transform="rotate(-110 23 29)"/><ellipse cx="38" cy="40" rx="9" ry="4.5" transform="rotate(-10 38 40)"/><ellipse cx="35" cy="15" rx="9" ry="4.5" transform="rotate(-110 35 15)"/><ellipse cx="50" cy="26" rx="9" ry="4.5" transform="rotate(-10 50 26)"/></g><g fill="#fffdf2" stroke="#bdb89c" stroke-width="1.4"><circle cx="28" cy="38" r="3.4"/><circle cx="34" cy="34" r="3.4"/><circle cx="31" cy="42" r="3.4"/></g><path d="M13 55l-8-5v10zM13 55l8-5v10z" fill="#c0393a" stroke="#8f2428" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="55" r="2.4" fill="#8f2428"/></svg>
   <div class="inner">
    <div class="eyebrow">Winter Menu &middot; Viral Recipes Potluck &middot; Tue Dec 15 &middot; 5:30 PM</div>
    <h1 class="menu-t">Menu</h1>
