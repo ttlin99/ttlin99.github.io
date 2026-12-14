@@ -1,7 +1,7 @@
 [
-  {"title":"Kingdom Animalia","tag":"Mobile game · in progress","img":"img/web/proj-1.webp","text":"A game that follows evolution from the beginning of time."},
-  {"title":"Gesture Recognizer","tag":"Phone gyroscope","img":"img/web/proj-5.webp","text":"Recognizes sports swings like tennis, golf and baseball.","link":"https://github.com/ttlin99/GestureRecognizer"},
-  {"title":"State Diagram Builder","tag":"React","img":"img/web/proj-2.webp","text":"Draw states on a canvas and give them styles and behavior.","link":"https://github.com/ttlin99/StateDiagram"},
-  {"title":"PickFlix","tag":"Python","img":"img/web/proj-4.webp","text":"Recommends ten movies based on your most watched.","link":"https://github.com/ttlin99/PickFlix"},
-  {"title":"Sammy Bot","tag":"Python","img":"img/web/proj-3.webp","text":"A Twitter bot for CMU course questions and Pittsburgh news.","link":"https://github.com/ttlin99/SammyBot"}
+  {"title":"Kingdom Animalia","year":"2020","tag":"Mobile game · in progress","img":"img/web/proj-1.webp","text":"A game that follows evolution from the beginning of time."},
+  {"title":"Gesture Recognizer","year":"2020","tag":"Phone gyroscope","img":"img/web/proj-5.webp","text":"Recognizes sports swings like tennis, golf and baseball.","link":"https://github.com/ttlin99/GestureRecognizer"},
+  {"title":"State Diagram Builder","year":"2020","tag":"React","img":"img/web/proj-2.webp","text":"Draw states on a canvas and give them styles and behavior.","link":"https://github.com/ttlin99/StateDiagram"},
+  {"title":"PickFlix","year":"2020","tag":"Python","img":"img/web/proj-4.webp","text":"Recommends ten movies based on your most watched.","link":"https://github.com/ttlin99/PickFlix"},
+  {"title":"Sammy Bot","year":"2020","tag":"Python","img":"img/web/proj-3.webp","text":"A Twitter bot for CMU course questions and Pittsburgh news.","link":"https://github.com/ttlin99/SammyBot"}
 ]
