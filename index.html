@@ -114,7 +114,7 @@ load('data/projects.json',function(list){
   list.forEach(function(p){
     var c=el(p.link?'a':'div','card proj'),b=el('div');
     if(p.link){c.href=p.link;c.target='_blank';c.rel='noopener'}
-    b.append(el('b','',p.title),el('small','',p.year+' · '+p.tag));
+    b.append(el('b','',p.title),el('small','',p.year?p.year+' · '+p.tag:p.tag));
     c.append(pic(p.img,''),b);
     document.getElementById('projGrid').append(c);
   });
