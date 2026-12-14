@@ -108,6 +108,7 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
 .opt{margin:16px 0 0}
 .opt .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:800;margin-bottom:6px}
 .opt .t .sub{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mute);font-size:12.5px}
+.opt .t a.tl{text-transform:none;letter-spacing:0;font-weight:700;font-size:12.5px;color:var(--red);text-decoration:underline}
 .seg{display:flex;border:2px solid var(--rose);border-radius:12px;overflow:hidden;background:#fff}
 .segb{flex:1;font:inherit;font-size:14px;padding:10px 4px;border:0;border-left:2px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer;min-height:46px;line-height:1.15}
 .segb:first-child{border-left:0}
@@ -147,7 +148,7 @@ var OPTS=[
  {k:'sweet',t:'Sweetness',v:['Regular','Less sweet'],d:'Regular'},
  {k:'milk',t:'Milk',v:['Dairy','Non-dairy'],d:'Dairy',out:{'Non-dairy':'Lactaid milk'},note:{'Non-dairy':'Non-dairy is unavailable. I’m bringing Lactaid!'}},
  {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
- {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls','No boba'],d:'Regular'},
+ {k:'pearls',t:'Boba pearls',sub:'(homemade)',link:['TikTok \u2197','https://www.tiktok.com/t/ZP9a8C5bn6RfQ-uFMek/'],v:['Regular','Extra pearls','No boba'],d:'Regular'},
  {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'},
  {k:'top',t:'Extra toppings',sub:'(pick any, might not be available)',v:['Grass jelly','Coconut jelly'],multi:true}
 ];
@@ -216,6 +217,7 @@ function renderDrinks(){
     OPTS.forEach(function(o){
       var lab=el('div',{class:'t'},[document.createTextNode(o.t)]);
       if(o.sub)lab.appendChild(el('span',{class:'sub',text:' '+o.sub}));
+      if(o.link){lab.appendChild(document.createTextNode(' '));lab.appendChild(el('a',{class:'tl',href:o.link[1],target:'_blank',rel:'noopener noreferrer',text:o.link[0]}))}
       var row=el('div',{class:'opt'},[lab]);
       var seg=el('div',{class:'seg',role:'group','aria-label':o.t+' for drink '+(i+1)});
       var note=el('div',{class:'note'});
