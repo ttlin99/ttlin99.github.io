@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% 0%,#2f6b4f 0,#1f4a3a 55%,#163528 100%);background-attachment:fixed;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05}
-.page{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:22px 14px 50px}
+.page{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:22px 10px 50px}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(4px 4px at 150px 60px,rgba(255,255,255,.9),transparent),radial-gradient(2px 2px at 60px 180px,#fff,transparent),radial-gradient(3px 3px at 180px 150px,rgba(255,255,255,.8),transparent);background-size:200px 200px;animation:fall 16s linear infinite}
 .snow.b{background-size:290px 290px;opacity:.6;animation-duration:26s;animation-direction:reverse}
 @keyframes fall{from{background-position:0 0}to{background-position:40px 600px}}
@@ -25,8 +25,8 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
 <div class="page">
 
 <style>
-.sheet{position:relative;background:var(--paper);border-radius:10px;padding:14px;box-shadow:0 10px 24px rgba(60,35,20,.25);margin-top:14px}
-.frame{border:10px solid var(--red);outline:2px solid #f3d9d6;outline-offset:-10px;border-radius:6px;padding:62px 18px 26px;position:relative;overflow:hidden}
+.sheet{position:relative;background:var(--paper);border-radius:10px;padding:10px;box-shadow:0 10px 24px rgba(60,35,20,.25);margin-top:14px}
+.frame{border:10px solid var(--red);outline:2px solid #f3d9d6;outline-offset:-10px;border-radius:6px;padding:62px 14px 26px;position:relative;overflow:hidden;overflow:clip}
 .rings{position:absolute;top:-4px;left:34px;right:34px;height:26px;z-index:3;background-image:radial-gradient(ellipse 5px 8px at 50% 55%,#fff 55%,#cfd8d2 58%,#cfd8d2 75%,transparent 78%);background-size:18px 26px;background-repeat:repeat-x}
 .banner{position:absolute;z-index:4;top:22px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(86%,380px);background:var(--blush);border:2px solid var(--ink);border-radius:6px;padding:10px 14px 8px;text-align:center;box-shadow:3px 3px 0 rgba(192,57,58,.35)}
 .banner b{font-family:'Yellowtail',cursive;font-weight:400;font-size:38px;line-height:1;color:var(--ink);display:block}
@@ -67,7 +67,7 @@ h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;font-weight:900;text-tran
    <p class="lead">Build your boba, copy it, and paste it in the group chat. Every cup is made fresh right before we leave. &#10052;&#65039;</p>
    <span class="pill">Orders close Tue 2:00 PM</span>
 
-   <p class="lead" style="margin-top:14px"><b>Brown sugar boba milk tea</b> with pandan cold foam. Pick your options below.</p>
+   <p class="lead" style="margin-top:14px"><b>Brown sugar boba milk tea</b> with pandan cold foam. Tap your picks below and watch your cup fill up!</p>
   </div>
  </div>
 </div>
@@ -84,7 +84,7 @@ input[type=text]:focus,textarea:focus{outline:3px solid var(--leaf);outline-offs
 .opt .t{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .note{margin-top:8px;font-size:14px;background:#fdecea;border:2px dashed var(--red);color:#7d2427;border-radius:10px;padding:8px 12px}
-.chip{font:inherit;font-size:15px;padding:9px 14px;border-radius:99px;border:2px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
+.chip{font:inherit;font-size:14px;padding:8px 12px;border-radius:99px;border:2px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer;min-height:42px}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff8ef;font-weight:700}
 .chip.g[aria-pressed=true]{background:var(--pandan);border-color:var(--pandan);color:#102a0e}
 .btn{font:inherit;font-weight:800;font-size:16px;letter-spacing:.03em;padding:14px 18px;border-radius:14px;border:2px solid #8f2428;background:var(--red);color:#fff8ef;cursor:pointer;width:100%;margin-top:14px;min-height:52px;box-shadow:3px 3px 0 #1f4a3a}
@@ -97,6 +97,17 @@ textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:
 .msg.err{color:var(--err)}
 .steps{background:var(--pandan-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
 footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-family:'Yellowtail',cursive;font-size:20px}
+
+.dgrid{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:start}
+.cupstack{position:relative;width:100%;aspect-ratio:1200/2100}
+.cupstack img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.cupcol{position:sticky;top:10px;text-align:center;align-self:start}
+.cupbox{transform-origin:50% 90%}
+.cupbox.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.93)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.cupname{margin-top:4px;font-family:'Yellowtail',cursive;font-size:20px;color:var(--red);line-height:1.1;word-break:break-word}
+.optscol{min-width:0}
+@media (max-width:340px){.dgrid{grid-template-columns:1fr}.cupcol{position:static;max-width:110px;margin:0 auto}}
 </style>
 <div class="sheet">
  <div class="frame" style="padding-top:22px">
@@ -128,7 +139,7 @@ footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-famil
 var MAX_PER=2;
 var OPTS=[
  {k:'sweet',t:'Sweetness',v:['Regular','Less sweet'],d:'Regular'},
- {k:'milk',t:'Milk',v:['Dairy','Non-dairy'],d:'Dairy',out:{'Non-dairy':'Lactaid milk'},note:{'Non-dairy':'Non-dairy is unavailable. I\u2019m bringing Lactaid!'}},
+ {k:'milk',t:'Milk',v:['Dairy','Non-dairy'],d:'Dairy',out:{'Non-dairy':'Lactaid milk'},note:{'Non-dairy':'Non-dairy is unavailable. I’m bringing Lactaid!'}},
  {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
  {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls','No boba'],d:'Regular'},
  {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'},
@@ -137,7 +148,7 @@ var OPTS=[
 var $=function(id){return document.getElementById(id)};
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
 function newDrink(){var d={};OPTS.forEach(function(o){d[o.k]=o.multi?[]:o.d});return d}
-var drinks=[newDrink()];
+var drinks=[newDrink()], nameEls=[];
 
 function describe(d){var p=[];OPTS.forEach(function(o){if(o.multi){if(d[o.k].length)p.push('+ '+d[o.k].join(' + '))}else if(d[o.k]!==o.d)p.push((o.out&&o.out[d[o.k]])||d[o.k])});return p.length?p.join(', '):'classic'}
 function orderText(){
@@ -146,15 +157,42 @@ function orderText(){
   drinks.forEach(function(d,i){lines.push((drinks.length>1?(i+1)+'. ':'- ')+'Brown sugar boba pandan milk tea ('+describe(d)+')')});
   return lines.join('\n');
 }
-function refresh(){$('out').value=orderText();$('msg').textContent='';$('msg').className='msg'}
+function setNames(){var n=$('nm').value.trim()||'Your name';nameEls.forEach(function(e){e.textContent=n})}
+function refresh(){$('out').value=orderText();$('msg').textContent='';$('msg').className='msg';setNames()}
+
+/* ---- the cup: stacked transparent PNG layers (bottom to top) ---- */
+var BASE='img/layers/';
+var Z=[['cup_back',1],['tea_regular',2],['tea_less_sweet',2],['stripes',3],['ice_regular',4],['ice_light',4],['pearls_regular',5],['pearls_extra',5],['grass_jelly_on_pearls',6],['grass_jelly_no_pearls',6],['coconut_jelly_on_pearls',6],['coconut_jelly_no_pearls',6],['foam_regular',7],['foam_extra',7],['straw',8],['glass_front',9]];
+function buildStack(){
+  var st=el('div',{class:'cupstack',role:'img'}),L={};
+  Z.forEach(function(z){var im=el('img',{src:BASE+z[0]+'.png',alt:'',draggable:'false'});im.style.zIndex=z[1];im.style.display='none';st.appendChild(im);L[z[0]]=im});
+  function show(n,on){L[n].style.display=on?'':'none'}
+  return {el:st,update:function(d){
+    var pearls=d.pearls!=='No boba', foam=d.foam!=='No foam';
+    show('cup_back',true);show('straw',true);show('glass_front',true);
+    show('tea_regular',d.sweet!=='Less sweet');show('tea_less_sweet',d.sweet==='Less sweet');
+    L.tea_regular.style.clipPath=L.tea_less_sweet.style.clipPath=foam?'inset(28.6% 0 0 0)':'none';
+    show('stripes',pearls);
+    show('ice_regular',d.ice!=='Light ice');show('ice_light',d.ice==='Light ice');
+    show('pearls_regular',d.pearls==='Regular');show('pearls_extra',d.pearls==='Extra pearls');
+    var g=d.top.indexOf('Grass jelly')>-1,c=d.top.indexOf('Coconut jelly')>-1;
+    show('grass_jelly_on_pearls',g&&pearls);show('grass_jelly_no_pearls',g&&!pearls);
+    show('coconut_jelly_on_pearls',c&&pearls);show('coconut_jelly_no_pearls',c&&!pearls);
+    show('foam_regular',d.foam==='Regular');show('foam_extra',d.foam==='Extra foam');
+    st.setAttribute('aria-label','Drink preview: '+describe(d).replace(/[<>&"]/g,''));
+  }};
+}
 
 function renderDrinks(){
-  var box=$('drinks'); box.textContent='';
+  var box=$('drinks'); box.textContent=''; nameEls=[];
   drinks.forEach(function(d,i){
     var wrap=el('div',{class:'drink'});
     var h=el('div',{class:'dh'},[el('h3',{text:'Drink '+(i+1)})]);
     if(drinks.length>1){var r=el('button',{class:'link',type:'button',text:'Remove'});r.onclick=function(){drinks.splice(i,1);renderDrinks()};h.appendChild(r)}
     wrap.appendChild(h);
+    var grid=el('div',{class:'dgrid'}), cupcol=el('div',{class:'cupcol'}), cupbox=el('div',{class:'cupbox'}), nameEl=el('div',{class:'cupname'}), opts=el('div',{class:'optscol'});
+    nameEls.push(nameEl); cupcol.appendChild(cupbox); cupcol.appendChild(nameEl);
+    var stack=buildStack();cupbox.appendChild(stack.el);function draw(pop){stack.update(d);if(pop){cupbox.classList.remove('pop');void cupbox.offsetWidth;cupbox.classList.add('pop')}}
     OPTS.forEach(function(o){
       var row=el('div',{class:'opt'},[el('div',{class:'t',text:o.t})]);
       var chips=el('div',{class:'chips',role:'group','aria-label':o.t+' for drink '+(i+1)});
@@ -162,10 +200,12 @@ function renderDrinks(){
       var setNote=function(){var t=(o.note&&o.note[d[o.k]])||'';note.textContent=t;note.style.display=t?'':'none'};
       o.v.forEach(function(v){
         var ch=el('button',{class:'chip'+(o.k==='foam'||o.k==='top'?' g':''),type:'button',text:v,'aria-pressed':String(o.multi?d[o.k].indexOf(v)>-1:d[o.k]===v)});
-        ch.onclick=function(){if(o.multi){var ix=d[o.k].indexOf(v);if(ix>-1)d[o.k].splice(ix,1);else d[o.k].push(v);ch.setAttribute('aria-pressed',String(ix===-1))}else{d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))})}setNote();refresh()};
+        ch.onclick=function(){if(o.multi){var ix=d[o.k].indexOf(v);if(ix>-1)d[o.k].splice(ix,1);else d[o.k].push(v);ch.setAttribute('aria-pressed',String(ix===-1))}else{d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))})}setNote();draw(true);refresh()};
         chips.appendChild(ch)});
-      row.appendChild(chips);row.appendChild(note);setNote();wrap.appendChild(row)});
-    box.appendChild(wrap)});
+      row.appendChild(chips);row.appendChild(note);setNote();opts.appendChild(row)});
+    grid.appendChild(cupcol);grid.appendChild(opts);wrap.appendChild(grid);box.appendChild(wrap);
+    draw(false);
+  });
   $('addBtn').style.display=drinks.length<MAX_PER?'':'none';
   refresh();
 }
