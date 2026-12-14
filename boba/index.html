@@ -98,16 +98,23 @@ textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border-radius:
 .steps{background:var(--pandan-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
 footer{text-align:center;color:#f4efe4;font-size:14px;margin-top:22px;font-family:'Yellowtail',cursive;font-size:20px}
 
-.dgrid{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:start}
 .cupstack{position:relative;width:100%;height:0;padding-bottom:175%}
 .cupstack img{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.cupcol{position:sticky;top:10px;text-align:center;align-self:start}
+.preview{position:sticky;top:6px;z-index:5;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--rose);border-radius:16px;padding:8px 14px;box-shadow:0 8px 14px rgba(45,34,36,.14);margin:6px 0 4px}
+.preview::before{content:'';position:absolute;left:-2px;right:-2px;top:-8px;height:8px;background:var(--paper)}
+.pname{font-family:'Yellowtail',cursive;font-size:26px;line-height:1;color:var(--red);word-break:break-word}
+.psum{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.3}
+.opt{margin:16px 0 0}
+.opt .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:800;margin-bottom:6px}
+.opt .t .sub{text-transform:none;letter-spacing:0;font-weight:500;color:var(--mute);font-size:12.5px}
+.seg{display:flex;border:2px solid var(--rose);border-radius:12px;overflow:hidden;background:#fff}
+.segb{flex:1;font:inherit;font-size:14px;padding:10px 4px;border:0;border-left:2px solid var(--rose);background:#fff;color:var(--ink);cursor:pointer;min-height:46px;line-height:1.15}
+.segb:first-child{border-left:0}
+.segb[aria-pressed=true]{background:var(--ink);color:#fff8ef;font-weight:700}
+.segb.g[aria-pressed=true]{background:var(--pandan);color:#102a0e}
 .cupbox{transform-origin:50% 90%}
 .cupbox.pop{animation:pop .3s ease}
 @keyframes pop{0%{transform:scale(.93)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-.cupname{margin-top:4px;font-family:'Yellowtail',cursive;font-size:20px;color:var(--red);line-height:1.1;word-break:break-word}
-.optscol{min-width:0}
-@media (max-width:340px){.dgrid{grid-template-columns:1fr}.cupcol{position:static;max-width:110px;margin:0 auto}}
 </style>
 <div class="sheet">
  <div class="frame" style="padding-top:22px">
@@ -143,7 +150,7 @@ var OPTS=[
  {k:'foam',t:'Pandan foam',v:['Regular','Extra foam','No foam'],d:'Regular'},
  {k:'pearls',t:'Boba pearls',v:['Regular','Extra pearls','No boba'],d:'Regular'},
  {k:'ice',t:'Ice',v:['Regular','Light ice'],d:'Regular'},
- {k:'top',t:'Extra toppings (pick any, might not be available, boohoo)',v:['Grass jelly','Coconut jelly'],multi:true}
+ {k:'top',t:'Extra toppings',sub:'(pick any, might not be available, boohoo)',v:['Grass jelly','Coconut jelly'],multi:true}
 ];
 var $=function(id){return document.getElementById(id)};
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==='text')e.textContent=attrs[k];else if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
@@ -190,20 +197,29 @@ function renderDrinks(){
     var h=el('div',{class:'dh'},[el('h3',{text:'Drink '+(i+1)})]);
     if(drinks.length>1){var r=el('button',{class:'link',type:'button',text:'Remove'});r.onclick=function(){drinks.splice(i,1);renderDrinks()};h.appendChild(r)}
     wrap.appendChild(h);
-    var grid=el('div',{class:'dgrid'}), cupcol=el('div',{class:'cupcol'}), cupbox=el('div',{class:'cupbox'}), nameEl=el('div',{class:'cupname'}), opts=el('div',{class:'optscol'});
-    nameEls.push(nameEl); cupcol.appendChild(cupbox); cupcol.appendChild(nameEl);
-    var stack=buildStack();cupbox.appendChild(stack.el);function draw(pop){stack.update(d);if(pop){cupbox.classList.remove('pop');void cupbox.offsetWidth;cupbox.classList.add('pop')}}
+    var preview=el('div',{class:'preview'}), cupbox=el('div',{class:'cupbox'}), info=el('div',{class:'pinfo'}), nameEl=el('div',{class:'pname'}), sum=el('div',{class:'psum'});
+    nameEls.push(nameEl); info.appendChild(nameEl); info.appendChild(sum);
+    preview.appendChild(cupbox); preview.appendChild(info); wrap.appendChild(preview);
+    var stack=buildStack(); cupbox.appendChild(stack.el);
+    function draw(pop){
+      stack.update(d);
+      var ds=describe(d); sum.textContent=ds==='classic'?'Classic, all regular':ds;
+      if(pop){cupbox.classList.remove('pop');void cupbox.offsetWidth;cupbox.classList.add('pop')}
+    }
     OPTS.forEach(function(o){
-      var row=el('div',{class:'opt'},[el('div',{class:'t',text:o.t})]);
-      var chips=el('div',{class:'chips',role:'group','aria-label':o.t+' for drink '+(i+1)});
+      var lab=el('div',{class:'t'},[document.createTextNode(o.t)]);
+      if(o.sub)lab.appendChild(el('span',{class:'sub',text:' '+o.sub}));
+      var row=el('div',{class:'opt'},[lab]);
+      var seg=el('div',{class:'seg',role:'group','aria-label':o.t+' for drink '+(i+1)});
       var note=el('div',{class:'note'});
       var setNote=function(){var t=(o.note&&o.note[d[o.k]])||'';note.textContent=t;note.style.display=t?'':'none'};
       o.v.forEach(function(v){
-        var ch=el('button',{class:'chip'+(o.k==='foam'||o.k==='top'?' g':''),type:'button',text:v,'aria-pressed':String(o.multi?d[o.k].indexOf(v)>-1:d[o.k]===v)});
-        ch.onclick=function(){if(o.multi){var ix=d[o.k].indexOf(v);if(ix>-1)d[o.k].splice(ix,1);else d[o.k].push(v);ch.setAttribute('aria-pressed',String(ix===-1))}else{d[o.k]=v;Array.prototype.forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',String(x===ch))})}setNote();draw(true);refresh()};
-        chips.appendChild(ch)});
-      row.appendChild(chips);row.appendChild(note);setNote();opts.appendChild(row)});
-    grid.appendChild(cupcol);grid.appendChild(opts);wrap.appendChild(grid);box.appendChild(wrap);
+        var b=el('button',{class:'segb'+(o.k==='foam'||o.k==='top'?' g':''),type:'button',text:v,'aria-pressed':String(o.multi?d[o.k].indexOf(v)>-1:d[o.k]===v)});
+        b.onclick=function(){if(o.multi){var ix=d[o.k].indexOf(v);if(ix>-1)d[o.k].splice(ix,1);else d[o.k].push(v);b.setAttribute('aria-pressed',String(ix===-1))}else{d[o.k]=v;Array.prototype.forEach.call(seg.children,function(x){x.setAttribute('aria-pressed',String(x===b))})}setNote();draw(true);refresh()};
+        seg.appendChild(b)});
+      row.appendChild(seg);row.appendChild(note);setNote();wrap.appendChild(row);
+    });
+    box.appendChild(wrap);
     draw(false);
   });
   $('addBtn').style.display=drinks.length<MAX_PER?'':'none';
